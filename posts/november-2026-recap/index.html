@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fcfcfa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/zonted.854b6be280a3.css">
+    <title>The November Recap: $12.5k Net, Melting a MacBook, and the Divergent Research Wall</title>
+    <meta name="description" content="November 2026 recap: Rig++ hits +$12.5k net (4.91 Sharpe), why AI research eats every byte of RAM and disk, the divergent-thinking wall in vibe trading, my current AI stack, and AgentTune picking up search traction.">
+    <link rel="canonical" href="https://zonted.com/posts/november-2026-recap/">
+    <meta property="og:site_name" content="Zonted">
+    <meta property="og:title" content="The November Recap: $12.5k Net, Melting a MacBook, and the Divergent Research Wall">
+    <meta property="og:description" content="November 2026 recap: Rig++ hits +$12.5k net (4.91 Sharpe), why AI research eats every byte of RAM and disk, the divergent-thinking wall in vibe trading, my current AI stack, and AgentTune picking up search traction.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://zonted.com/posts/november-2026-recap/img/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://zonted.com/posts/november-2026-recap/img/og.jpg">
+    <meta property="og:url" content="https://zonted.com/posts/november-2026-recap/">
+    <meta property="article:published_time" content="2026-12-07">
+    <meta property="article:modified_time" content="2026-12-07">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="alternate" type="application/rss+xml" title="Zonted RSS Feed" href="https://zonted.com/feed.xml">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://zonted.com/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://zonted.com/posts/november-2026-recap/index.md">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231a1815'/><text x='50' y='75' text-anchor='middle' font-size='72' font-family='Georgia,serif' font-weight='700' fill='%23fcfcfa'>Z</text></svg>">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "The November Recap: $12.5k Net, Melting a MacBook, and the Divergent Research Wall", "author": {"@type": "Person", "@id": "https://zonted.com/#bernard-huang", "name": "Bernard Huang", "url": "https://zonted.com/about/", "sameAs": ["https://x.com/bernardjhuang", "https://www.linkedin.com/in/bernardjhuang/", "https://github.com/bernardjhuang"]}, "datePublished": "2026-12-07", "dateModified": "2026-12-07", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://zonted.com/posts/november-2026-recap/"}, "publisher": {"@type": "Organization", "@id": "https://zonted.com/#organization", "name": "Zonted", "url": "https://zonted.com/"}, "url": "https://zonted.com/posts/november-2026-recap/", "description": "November 2026 recap: Rig++ hits +$12.5k net (4.91 Sharpe), why AI research eats every byte of RAM and disk, the divergent-thinking wall in vibe trading, my current AI stack, and AgentTune picking up search traction.", "image": "https://zonted.com/posts/november-2026-recap/img/og.jpg", "inLanguage": "en-US", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-container h1", ".tldr"]}, "articleSection": "AI Agents & Systems", "wordCount": 889}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zonted.com/"},{"@type":"ListItem","position":2,"name":"Posts","item":"https://zonted.com/posts/"},{"@type":"ListItem","position":3,"name":"The November Recap"}]}
+    </script>
+    <style>
+        :root {
+            --bg: #fcfcfa; --bg-surface: #f5f4f0; --bg-raised: #edecea;
+            --border: #ddd; --border-light: #e8e8e4;
+            --text: #1a1a1a; --text-muted: #595959; --text-dim: #6e6e6e;
+            --accent: #1a1a1a; --accent-hover: #000;
+            --green: #2a7a2a; --red: #a33; --blue: #369;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+        body { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.1rem; line-height: 1.85; font-feature-settings: 'kern' 1, 'liga' 1; background: var(--bg); color: var(--text); }
+        img, video { max-width: 100%; height: auto; }
+        .article-body figure img { width: 100%; height: auto; }
+        .article-body figure { margin: 1.5rem 0 2rem; }
+        .article-body figure.portrait { max-width: 460px; margin-left: auto; margin-right: auto; }
+        .article-body figure > img { border-radius: 6px; border: 1px solid var(--border); display: block; }
+        .article-body figcaption { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.82rem; color: var(--text-dim); margin-top: 0.5rem; font-style: italic; text-align: center; line-height: 1.5; }
+        .article-container { max-width: 660px; margin: 0 auto; padding: 0.5rem 2rem 3rem; }
+        .article-container h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--text); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        .article-body h2 { font-size: 1.4rem; color: var(--text); font-weight: 700; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+        .article-body h3 { font-size: 1.15rem; color: var(--text); font-weight: 600; margin: 2rem 0 0.75rem; }
+        .article-body p { margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.75; color: var(--text); }
+        .article-body ul, .article-body ol { margin: 1rem 0 1.5rem 1.5rem; }
+        .article-body li { margin-bottom: 0.55rem; font-size: 1.05rem; line-height: 1.7; color: var(--text); }
+        .article-body a { color: var(--text); text-decoration: underline; }
+        .article-body blockquote { background: var(--bg-surface); border-left: 3px solid var(--text); padding: 1rem 1.5rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; font-style: italic; color: var(--text-muted); }
+        .article-body blockquote p:last-child { margin-bottom: 0; }
+        .article-body strong { color: var(--text); font-weight: 700; }
+        .article-body code { background: var(--bg-surface); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; color: var(--text-muted); }
+
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); background: var(--bg); }
+        footer p { color: var(--text-muted); font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.85rem; }
+        footer a { color: var(--text-muted); text-decoration: underline; }
+
+        .dropcap::first-letter { float: left; font-family: 'Source Serif 4', Georgia, serif; font-size: 3.5rem; line-height: 0.8; padding-right: 0.1em; padding-top: 0.1em; font-weight: 700; color: var(--text); }
+
+        .article-body .tldr { background: var(--bg-surface); border-left: 4px solid var(--text); border-radius: 0 8px 8px 0; padding: 1.25rem 1.75rem; margin: 2rem 0; }
+        .article-body .tldr-label { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-bottom: 0.5rem; }
+        .article-body .tldr-thesis { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.05rem; line-height: 1.5; color: var(--text); }
+        .article-body .tldr ul { margin: 0.5rem 0 0.75rem 1.25rem; }
+        .article-body .tldr li { margin-bottom: 0.35rem; font-size: 0.95rem; line-height: 1.55; color: var(--text); }
+        .article-body .tldr a { color: var(--text); text-decoration: underline; }
+
+        .toc-sidebar {
+            padding-top: 3rem;
+            width: 220px; flex-shrink: 0;
+            position: sticky; top: 80px;
+            max-height: calc(100vh - 100px); overflow-y: auto;
+        }
+        .toc-sidebar h2, .toc-sidebar .toc-sidebar-label { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+        .toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .toc-sidebar li { margin-bottom: 0.4rem; }
+        .toc-sidebar a { font-family: 'Inter', -apple-system, system-ui, sans-serif; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; display: block; padding: 0.25rem 0 0.25rem 0.75rem; border-left: 2px solid transparent; line-height: 1.3; }
+        .toc-sidebar a:hover { color: var(--text); }
+        .toc-sidebar a.active { color: var(--text); border-left-color: var(--text); font-weight: 600; }
+
+        .toc-mobile-wrapper { display: none; position: sticky; top: 56px; z-index: 99; }
+        .toc-mobile-sticky { background: #fcfcfa; border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .toc-mobile-toggle { width: 100%; padding: 0.7rem 1.2rem; display: flex; justify-content: space-between; align-items: center; background: none; border: none; cursor: pointer; font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+        .toc-mobile-toggle .toc-active-label { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 0.5rem; }
+        .toc-mobile-toggle .toc-chevron { transition: transform 0.25s ease; font-size: 0.7rem; color: var(--text-muted); }
+        .toc-mobile-sticky.open .toc-chevron { transform: rotate(180deg); }
+        .toc-mobile-dropdown { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; border-top: 1px solid var(--border); }
+        .toc-mobile-sticky.open .toc-mobile-dropdown { max-height: 60vh; overflow-y: auto; }
+        .toc-mobile-dropdown ul { list-style: none; padding: 0.5rem 0; margin: 0; }
+        .toc-mobile-dropdown a { display: block; padding: 0.55rem 1.2rem; font-family: 'Inter', -apple-system, system-ui, sans-serif; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: background 0.15s, color 0.15s; }
+        .toc-mobile-dropdown a:hover { background: var(--bg-surface); color: var(--text); }
+        .toc-mobile-dropdown a.active { color: var(--text); font-weight: 600; background: var(--bg-surface); }
+
+        .content-wrapper { max-width: 1040px; margin: 0 auto; padding: 0 2rem; display: flex; gap: 3rem; align-items: flex-start; }
+        .content-wrapper .article-content { flex: 1; min-width: 0; max-width: 720px; }
+        .content-wrapper .article-content .article-container { max-width: none; padding-left: 0; padding-right: 0; }
+        @media (max-width: 900px) {
+            .content-wrapper { flex-direction: column; gap: 0; padding: 0; max-width: 100%; }
+            .toc-sidebar { display: none; }
+            .toc-mobile-wrapper { display: block; }
+            .article-content { max-width: 100%; width: 100%; }
+            .content-wrapper .article-content .article-container { padding: 2rem 1.25rem 2rem; max-width: 100%; }
+            .article-container h1 { font-size: 1.4rem; line-height: 1.3; word-wrap: break-word; overflow-wrap: break-word; }
+            .article-body h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+            .article-body h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+            .article-body p, .article-body li { font-size: 0.95rem; line-height: 1.7; }
+            .article-body blockquote { padding: 0.75rem 1rem; font-size: 0.95rem; margin: 1rem 0; }
+        }
+        @media (max-width: 480px) {
+            .content-wrapper .article-content .article-container { padding: 2rem 1.25rem 1.5rem; }
+            .article-container h1 { font-size: 1.25rem; }
+            .article-body p, .article-body li { font-size: 0.9rem; }
+        }
+
+        .skip-link { position: absolute; top: 0; left: 0; background: var(--text); color: var(--bg); padding: 8px 16px; z-index: 200; font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; text-decoration: none; border-radius: 0 0 4px 0; transform: translateY(-100%); }
+        .skip-link:focus { transform: translateY(0); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z9EWG16PS"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3Z9EWG16PS');</script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="zn-nav">
+        <div class="zn-nav-inner">
+            <a href="/" class="zn-logo"><span class="zn-avatar-sm">Z</span>zonted.</a>
+            <input type="checkbox" id="zn-menu-toggle" class="zn-menu-toggle" aria-label="Toggle menu">
+            <label for="zn-menu-toggle" class="zn-menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+            <div class="zn-nav-links">
+                <a href="/posts/">Posts</a>
+                <a href="/portfolio/">Projects</a>
+                <a href="https://psyduckler.com/pnl/">Metrics</a>
+                <a href="/about/">About</a>
+                <a href="/#subscribe" class="zn-nav-cta">Subscribe</a>
+            </div>
+        </div>
+    </nav>
+
+<div class="toc-mobile-wrapper">
+<div class="toc-mobile-sticky" id="toc-mobile">
+    <button type="button" class="toc-mobile-toggle" aria-expanded="false" onclick="this.closest('.toc-mobile-sticky').classList.toggle('open');this.setAttribute('aria-expanded',this.closest('.toc-mobile-sticky').classList.contains('open'))">
+        <span class="toc-active-label">Contents</span>
+        <span class="toc-chevron" aria-hidden="true">&#9660;</span>
+    </button>
+    <div class="toc-mobile-dropdown" id="toc-mobile-dropdown">
+        <ul>
+            <li><a href="#what-clicked">1. What clicked in November</a></li>
+            <li><a href="#hardware-crunch">2. AI expands like a blob</a></li>
+            <li><a href="#divergent-research">3. Convergence &amp; PvP alpha</a></li>
+            <li><a href="#ai-stack">4. Current AI stack</a></li>
+            <li><a href="#agent-tune">5. AgentTune catching fire</a></li>
+        </ul>
+    </div>
+</div>
+</div>
+
+    <main id="main">
+    <div class="content-wrapper">
+<aside class="toc-sidebar">
+    <p class="toc-sidebar-label">Contents</p>
+    <ul>
+        <li><a href="#what-clicked">1. What clicked in November</a></li>
+        <li><a href="#hardware-crunch">2. AI expands like a blob</a></li>
+        <li><a href="#divergent-research">3. Convergence &amp; PvP alpha</a></li>
+        <li><a href="#ai-stack">4. Current AI stack</a></li>
+        <li><a href="#agent-tune">5. AgentTune catching fire</a></li>
+    </ul>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin-bottom:8px;">Newsletter</div>
+        <form class="zn-subscribe-compact" data-resend-subscribe novalidate><input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button><p class="zn-subscribe-status" data-subscribe-status hidden></p></form>
+    </div>
+<!-- COPY_LINK -->
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>{const t=this.querySelector('span');t.textContent='Copied!';setTimeout(()=>t.textContent='Copy Link',1500)})" style="display:inline-flex;align-items:center;gap:0.4rem;font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:0.85rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:6px;padding:0.4rem 0.75rem;cursor:pointer;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--text)';this.style.borderColor='var(--text)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Post Link</span></button>
+    </div>
+    <!-- /COPY_LINK -->
+</aside>
+<div class="article-content">
+    <article class="article-container">
+        <h1>The November Recap: $12.5k Net, Melting a MacBook, and the Divergent Research Wall</h1>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+            <img src="https://img.zonted.com/about/bernard-huang-headshot.jpg" width="400" height="400" alt="Bernard Huang" style="width:40px;height:40px;border-radius:50%;flex-shrink:0;">
+            <div>
+                <div style="font-weight:600;color:var(--text);"><a href="/about/" style="color:inherit;text-decoration:none;">Bernard Huang</a></div>
+                <div style="font-size:0.85rem;color:var(--text-muted);"><time datetime="2026-12-07">December 7, 2026</time> &middot; 5 min read</div>
+            </div>
+        </div>
+
+        <div class="article-body">
+
+            <p class="dropcap">November was the month <a href="/posts/ai-trading-rig/">Rig++</a> stopped feeling like an experiment and started compounding like a real trading operation.</p>
+
+            <p>When I wrote about the rig in early November, combined 90-day settled P&amp;L sat around <strong>+$3k</strong> at a <strong>1.65 Sharpe</strong>. Over the last few weeks, that curve went vertical: <strong>+$12.5k total net after fees</strong>, a <strong>4.91 Sharpe</strong>, <strong>+$139/day</strong> average, and <strong>60 green days out of 90</strong>.</p>
+
+            <div class="tldr">
+                <div class="tldr-label">TL;DR</div>
+                <p class="tldr-thesis">Rig++ inflected in November, blew out my MacBook Air, ran straight into the divergent-research wall, and watched AgentTune quietly pick up real search traction.</p>
+                <ul>
+                    <li><strong>The receipts:</strong> <code>+$12.5k</code> net over 90 days (<code>4.91</code> Sharpe) on <a href="https://psyduckler.com/pnl/">psyduckler.com/pnl/</a>, plus <code>#2</code> weekly profit on Kalshi&rsquo;s weather leaderboard.</li>
+                    <li><strong>The hardware tax:</strong> Multi-lane research overwhelmed my Air; Apple&rsquo;s ~2-month wait sent me to eBay for a used 128GB / 8TB M5 Max MacBook Pro &mdash; now capping mostly on CPU.</li>
+                    <li><strong>The real bottleneck:</strong> Fighting research convergence and unblocking self-erected agent rules in PvP markets where surface-level edges are gone.</li>
+                    <li><strong>AgentTune traction:</strong> <code>2.38K</code> clicks and <code>74.2K</code> impressions over 3 months in Search Console, inflecting hard in mid-November.</li>
+                </ul>
+            </div>
+
+            <h2 id="what-clicked">1. What clicked in November</h2>
+
+            <figure>
+                <img src="/posts/november-2026-recap/img/pnl-90d.webp" width="779" height="611" alt="Combined 90-day cumulative P&amp;L chart from psyduckler.com/pnl/ showing +$12.5k total net after fees, +$1.7k best day, -$1.4k worst day, 4.91 Sharpe ratio, +$139 average day, and 60 green days out of 90 from September 9 to December 7, 2026." loading="lazy">
+                <figcaption>Combined 90-day settled P&amp;L at <a href="https://psyduckler.com/pnl/">psyduckler.com/pnl/</a>: +$12.5k net, 4.91 Sharpe, 60 green days out of 90.</figcaption>
+            </figure>
+
+            <p>Keeping strategies high-level, three shifts drove that slope:</p>
+
+            <ul>
+                <li><strong>Deeper data, custom models:</strong> Moving past surface-level analysis into custom ML models and unique data sources.</li>
+                <li><strong>Capital velocity:</strong> Pushing higher turnover and multi-venue diversification across prediction markets instead of letting cash sit idle.</li>
+                <li><strong>Getting out of the way:</strong> Operational stability plus <a href="/posts/persistent-ai-agents/">stripping human friction out of the loop</a> so agents iterate faster.</li>
+            </ul>
+
+            <p>Along the way, <code>psyduckler</code> even climbed to <strong>#2 in weekly profit ($1,579)</strong> and <strong>#3 in predictions (288)</strong> on Kalshi&rsquo;s weather leaderboard.</p>
+
+            <figure>
+                <img src="/posts/november-2026-recap/img/kalshi-leaderboard.webp" width="1024" height="515" alt="Kalshi weekly Weather leaderboard showing psyduckler ranked #2 in Profit at $1,579 and #3 in Predictions at 288." loading="lazy">
+                <figcaption>Weekly Kalshi Weather leaderboard: #2 in profit and #3 in predictions.</figcaption>
+            </figure>
+
+            <h2 id="hardware-crunch">2. AI expands like a blob to fill your hardware</h2>
+
+            <p>Once multi-lane prediction-market research and local historical storage scaled up, RAM and disk on my MacBook Air exploded. AI expands like a blob &mdash; it will consume every gigabyte of memory and SSD you give it the moment parallel agents start crunching data lakes.</p>
+
+            <p>Turns out the memory and storage shortage is very real. Spec&rsquo;ing a high-memory Mac Studio (M5 Ultra, 512GB unified memory, 16TB storage) on Apple&rsquo;s site showed roughly a <strong>two-month</strong> wait:</p>
+
+            <figure class="portrait" style="max-width:360px;">
+                <img src="/posts/november-2026-recap/img/apple-mac-studio-wait.webp" width="360" height="575" alt="Apple Store configuration showing a Mac Studio with M5 Ultra chip, 512GB unified memory, and 16TB storage with delivery estimated Jan 28 to Feb 4." loading="lazy">
+                <figcaption>Apple&rsquo;s ~2-month delivery window on a maxed-out M5 Ultra Mac Studio.</figcaption>
+            </figure>
+
+            <p>Instead of waiting two months, I hopped on eBay and bought a used <strong>16&quot; MacBook Pro M5 Max (128GB RAM, 8TB SSD, 18-core CPU)</strong> for <strong>$8,352.65</strong>. It landed on my desk in four days:</p>
+
+            <figure>
+                <img src="/posts/november-2026-recap/img/ebay-mbp-m5-max.webp" width="932" height="422" alt="eBay order confirmation for a used Apple MacBook Pro 16-inch M5 Max with 128GB RAM, 8TB SSD, 18CPU/40GPU in Silver for US $8,352.65, ordered Nov 23 and delivered Nov 27." loading="lazy">
+                <figcaption>Used 16&quot; M5 Max (128GB RAM, 8TB SSD) off eBay &mdash; delivered in four days instead of two months.</figcaption>
+            </figure>
+
+            <p>With memory and storage headroom solved, the bottleneck simply moved: we&rsquo;re capping mostly on CPU these days.</p>
+
+            <figure>
+                <img src="/posts/november-2026-recap/img/desk-setup.webp" width="1024" height="768" alt="Bernard's wooden desk with the 16-inch MacBook Pro M5 Max, an iPad with keyboard, a Mac mini in the back, and an upper monitor, with screens blurred." loading="lazy">
+                <figcaption>The 16&quot; M5 Max running Rig++ at the center of the desk (screens blurred).</figcaption>
+            </figure>
+
+            <h2 id="divergent-research">3. The real bottleneck: convergence and PvP alpha</h2>
+
+            <p>Once the rig stays online, the toughest bottleneck in vibe trading is <strong>research convergence and rabbit holes</strong>. Left to themselves, smart agents collapse onto the same obvious ideas or tunnel endlessly down unproductive branches. Getting AI agents to think in genuinely novel, divergent ways is the hardest problem we face &mdash; I&rsquo;m curious how top AI researchers are tackling it.</p>
+
+            <p>We&rsquo;ve thrown every setup we can think of at the problem: <strong>Red Queen</strong> loops where hypotheses co-evolve adversarially, an <strong>ideas register</strong> so agents map dead ends instead of repeating them, structured <strong>hunting</strong>, and more. Increasingly, the human-in-the-loop job is coaching and mentoring: giving agents direction, unblocking them, and ripping out the rules and bureaucracy they quietly erect for themselves.</p>
+
+            <p>Because surface-level edges are gone. Prediction markets are <strong>PvP</strong>. When everyone has access to the same frontier models, real alpha comes from wiring data sources together in unique ways, building your own ML and algorithms to beat current odds, and constantly adjusting before the field catches up.</p>
+
+            <h2 id="ai-stack">4. Current AI stack</h2>
+
+            <p>Here is the model mix actually carrying the load right now:</p>
+
+            <ul>
+                <li><strong>2&times; Claude Max:</strong> Core architecture, coding, and day-to-day execution across Rig++.</li>
+                <li><strong>2&times; Google AI Ultra:</strong> Parallel research tracks, deep data analysis, and heavy cross-checking.</li>
+                <li><strong>1&times; DeepSeek 4.1 abliterated (via Venice):</strong> Unfiltered, divergent ideation when RLHF-aligned models play it too safe.</li>
+                <li><strong>1&times; OpenRouter:</strong> Multi-model diversity for independent AI review and second opinions.</li>
+            </ul>
+
+            <h2 id="agent-tune">5. AgentTune is quietly catching fire</h2>
+
+            <p>Outside of trading, <a href="https://agent-tune.com/">AgentTune</a> is finally picking up real momentum. I built it to scratch my own itch: customizing how AI agents talk and push back shouldn&rsquo;t rely on viral prompt vibes, so we run reproducible personality benchmarks across <strong>25 model families (93 checkpoints)</strong> and publish copy-paste custom instructions, interactive quizzes, setup guides, specialist roles, and a stateless <code>/mcp</code> server completely free under MIT.</p>
+
+            <figure>
+                <img src="/posts/november-2026-recap/img/agent-tune-gsc.webp" width="1024" height="732" alt="Google Search Console performance graph for agent-tune.com over 3 months showing 2.38K total clicks, 74.2K total impressions, 3.2% average CTR, and 7.5 average position with a sharp climb starting mid-November." loading="lazy">
+                <figcaption>Google Search Console for <a href="https://agent-tune.com/">agent-tune.com</a>: 2.38K clicks and 74.2K impressions over 3 months, inflecting in mid-November.</figcaption>
+            </figure>
+
+            <p>Over the last three months in Google Search Console, the site pulled <strong>2.38K clicks</strong> and <strong>74.2K impressions</strong> (<strong>3.2% CTR</strong>, average position <strong>7.5</strong>), with a clear takeoff starting in mid-November. We keep monitoring Search Console daily, tightening indexing and technical hygiene, and scaling out new model profiles, quizzes, and templates as new checkpoints drop.</p>
+
+            <p>Follow the live settled receipts at <a href="https://psyduckler.com/pnl/">psyduckler.com/pnl/</a> or <a href="https://x.com/psy_duckler">@psy_duckler</a>, check out <a href="https://agent-tune.com/">agent-tune.com</a>, and say hi at <a href="https://x.com/bernardjhuang">@bernardjhuang</a>.</p>
+
+        </div>
+        <!-- SUBSCRIBE_BLOCK_START -->
+            <section class="zn-post-subscribe">
+                <p class="zn-post-subscribe-label">Newsletter</p>
+                <h2 class="zn-post-subscribe-headline">Get the next post by email.</h2>
+                <p class="zn-post-subscribe-sub">One email when I publish something new. No spam, no fixed schedule, unsubscribe anytime.</p>
+                <form class="zn-subscribe-form zn-post-subscribe-form" data-resend-subscribe novalidate>
+                    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email">
+                    <button type="submit">Subscribe &rarr;</button>
+                    <p class="zn-subscribe-status" data-subscribe-status hidden></p>
+                </form>
+            </section>
+            <!-- SUBSCRIBE_BLOCK_END -->
+        <!-- RECOMMENDED_START -->
+            <section class="zn-recommended" id="related">
+                <p class="zn-recommended-label">Recommended Reading</p>
+                <ul class="zn-recommended-list">
+                <li><a class="zn-recommended-title" href="/posts/persistent-ai-agents/">Persistent AI vs. Task-Based AI: Leading Always-On Agents Without Friction</a><p class="zn-recommended-dek">How we moved from Mac mini crons and task-based prompts to persistent agents (Instinct, OpenAI Dots, Meta Muse, Grokbot, Claude Duet) — and the 7-rule Rig++…</p></li>
+                <li><a class="zn-recommended-title" href="/posts/ai-trading-rig/">From Vibe Trading to an Agent-First Rig: 5 Months of Autonomous Trading</a><p class="zn-recommended-dek">How losing my laptop and Mac Mini pushed me from shipping SaaS apps to building Rig++: an autonomous multi-venue trading rig on Opus 5.5 and tokay.io.</p></li>
+                <li><a class="zn-recommended-title" href="/posts/may-2026-recap/">The May Recap: Miami, a Google Wipeout, and $600 in the Red</a><p class="zn-recommended-dek">May 2026: Consensus in Miami, plan-three-times-build-once, Google wiping Tabiji&#x27;s traffic overnight, ~$600/month in the red, and four lessons that…</p></li>
+                </ul>
+            </section>
+            <!-- RECOMMENDED_END -->
+    </article>
+</div>
+</div>
+</main>
+
+<footer class="zn-footer">
+    <div class="zn-container zn-footer-inner">
+        <span>&copy; 2026 Bernard Huang &middot; zonted.com</span>
+        <span class="zn-footer-links">
+            <a href="/posts/">Posts</a>
+            <a href="/portfolio/">Projects</a>
+            <a href="https://psyduckler.com/pnl/">Metrics</a>
+            <a href="/ai-stack/">AI Stack</a>
+            <a href="/games/">Games</a>
+            <a href="/about/">About</a>
+            <a href="/feed.xml">RSS</a>
+            <a href="https://x.com/bernardjhuang">X</a>
+            <a href="https://www.linkedin.com/in/bernardjhuang/">LinkedIn</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('h2[id]');
+    const tocLinks = document.querySelectorAll('.toc-sidebar a, .toc-mobile-dropdown a');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                tocLinks.forEach(a => a.classList.remove('active'));
+                document.querySelectorAll(`a[href="#${entry.target.id}"]`).forEach(a => a.classList.add('active'));
+                const label = document.querySelector('.toc-active-label');
+                if (label) {
+                    const activeLink = document.querySelector(`.toc-mobile-dropdown a[href="#${entry.target.id}"]`);
+                    if (activeLink) label.textContent = activeLink.textContent;
+                }
+            }
+        });
+    }, { rootMargin: '-80px 0px -80% 0px' });
+    sections.forEach(s => observer.observe(s));
+});
+</script>
+<script defer src="/js/subscribe.js"></script>
+</body>
+</html>
