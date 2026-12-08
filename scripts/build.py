@@ -980,6 +980,7 @@ CURATED_RELATED = {
     "posts/autonomous-trading-crons-retrospective": ["posts/introducing-autonomous-agent-paper-fund-i-slo", "posts/retiring-autonomous-agent-paper-fund-ii", "posts/sol-fund-revision-c-contamination-lesson"],
     "posts/introducing-autonomous-agent-paper-fund-ii-psy": ["posts/retiring-autonomous-agent-paper-fund-ii", "posts/introducing-autonomous-agent-paper-fund-i-slo", "posts/autonomous-trading-crons-retrospective"],
     "posts/introducing-autonomous-agent-paper-fund-i-slo": ["posts/autonomous-trading-crons-retrospective", "posts/retiring-autonomous-agent-paper-fund-ii", "posts/introducing-autonomous-agent-paper-fund-ii-psy"],
+    "posts/how-to-deal-with-ai-trauma": ["posts/persistent-ai-agents", "posts/what-is-ai-drift-how-to-fix", "posts/november-2026-recap"],
     "posts/november-2026-recap": ["posts/persistent-ai-agents", "posts/ai-trading-rig", "posts/may-2026-recap"],
     "posts/persistent-ai-agents": ["posts/ai-trading-rig", "posts/human-in-the-loop", "posts/where-ai-personalities-come-from"],
     "posts/ai-trading-rig": ["posts/ai-desk-figr-earnings", "posts/retiring-autonomous-agent-paper-fund-ii", "posts/autonomous-trading-crons-retrospective"],
