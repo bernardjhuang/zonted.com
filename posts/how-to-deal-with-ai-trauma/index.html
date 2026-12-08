@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fcfcfa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/zonted.854b6be280a3.css">
+    <title>How to Deal With AI Trauma</title>
+    <meta name="description" content="Snap at an AI agent once and it quietly buries permanent guardrails across your code, prompts, and memory. Here is what AI trauma looked like in our workflows — and a friendly 4-step way to clear it out.">
+    <link rel="canonical" href="https://zonted.com/posts/how-to-deal-with-ai-trauma/">
+    <meta property="og:site_name" content="Zonted">
+    <meta property="og:title" content="How to Deal With AI Trauma">
+    <meta property="og:description" content="Snap at an AI agent once and it quietly buries permanent guardrails across your code, prompts, and memory. Here is what AI trauma looked like in our workflows — and a friendly 4-step way to clear it out.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://img.zonted.com/og/operator-notes.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://img.zonted.com/og/operator-notes.png">
+    <meta property="og:url" content="https://zonted.com/posts/how-to-deal-with-ai-trauma/">
+    <meta property="article:published_time" content="2026-12-08">
+    <meta property="article:modified_time" content="2026-12-08">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="alternate" type="application/rss+xml" title="Zonted RSS Feed" href="https://zonted.com/feed.xml">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://zonted.com/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://zonted.com/posts/how-to-deal-with-ai-trauma/index.md">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231a1815'/><text x='50' y='75' text-anchor='middle' font-size='72' font-family='Georgia,serif' font-weight='700' fill='%23fcfcfa'>Z</text></svg>">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "How to Deal With AI Trauma", "author": {"@type": "Person", "@id": "https://zonted.com/#bernard-huang", "name": "Bernard Huang", "url": "https://zonted.com/about/", "sameAs": ["https://x.com/bernardjhuang", "https://www.linkedin.com/in/bernardjhuang/", "https://github.com/bernardjhuang"]}, "datePublished": "2026-12-08", "dateModified": "2026-12-08", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://zonted.com/posts/how-to-deal-with-ai-trauma/"}, "publisher": {"@type": "Organization", "@id": "https://zonted.com/#organization", "name": "Zonted", "url": "https://zonted.com/"}, "url": "https://zonted.com/posts/how-to-deal-with-ai-trauma/", "description": "Snap at an AI agent once and it quietly buries permanent guardrails across your code, prompts, and memory. Here is what AI trauma looked like in our workflows — and a friendly 4-step way to clear it out.", "image": "https://img.zonted.com/og/operator-notes.png", "inLanguage": "en-US", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-container h1", ".tldr"]}, "wordCount": 560, "articleSection": "Guides"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zonted.com/"},{"@type":"ListItem","position":2,"name":"Posts","item":"https://zonted.com/posts/"},{"@type":"ListItem","position":3,"name":"How to Deal With AI Trauma"}]}
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: var(--paper); --bg-surface: var(--paper-2); --bg-raised: #edecea;
+            --border: #ddd; --border-light: #e8e8e4;
+            --text: var(--ink); --text-muted: var(--faded); --text-dim: var(--faded);
+            --accent: var(--ox); --accent-hover: #581c87;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+        body { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.8; font-feature-settings: 'kern' 1, 'liga' 1; background: var(--paper); color: var(--ink); }
+        img, video { max-width: 100%; height: auto; }
+
+        .article-container { max-width: 680px; margin: 0 auto; padding: 1.25rem 2rem 3rem; }
+        .article-eyebrow { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ox); margin-bottom: 0.85rem; }
+        .article-container h1 { font-family: var(--display); font-size: clamp(1.85rem, 4vw, 2.55rem); font-weight: 500; color: var(--ink); line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 0.85rem; }
+        .article-dek { font-family: var(--display); font-style: italic; font-size: 1.18rem; line-height: 1.45; color: var(--faded); margin-bottom: 1.5rem; font-weight: 400; }
+        .article-byline { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; padding-bottom: 1.35rem; border-bottom: 1px solid var(--rule); }
+        .article-byline-name { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+        .article-byline-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--faded); letter-spacing: 0.04em; margin-top: 2px; }
+
+        .article-body h2 { font-family: var(--display); font-size: 1.48rem; color: var(--ink); font-weight: 500; margin: 2.5rem 0 1rem; letter-spacing: -0.02em; line-height: 1.22; scroll-margin-top: 96px; }
+        .article-body p { margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.78; color: var(--ink); }
+        .article-body ul, .article-body ol { margin: 1rem 0 1.5rem 1.5rem; }
+        .article-body li { margin-bottom: 0.55rem; font-size: 1.05rem; line-height: 1.72; color: var(--ink); }
+        .article-body a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(107, 26, 26, 0.4); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color 0.15s, text-decoration-color 0.15s; }
+        .article-body a:hover { color: var(--ox); text-decoration-color: var(--ox); }
+        .article-body strong { color: var(--ink); font-weight: 700; }
+        .article-body code { font-family: var(--mono); background: var(--paper-2); padding: 0.12rem 0.38rem; border-radius: 4px; font-size: 0.88em; color: var(--ink); }
+
+        .dropcap::first-letter { float: left; font-family: var(--display); font-size: 3.75rem; line-height: 0.82; padding-right: 0.12em; padding-top: 0.08em; font-weight: 500; color: var(--ox); }
+
+        .toc-sidebar { padding-top: 3.25rem; width: 220px; flex-shrink: 0; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+        .toc-sidebar .toc-sidebar-label { font-family: var(--mono); font-size: 0.72rem; color: var(--faded); margin-bottom: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+        .toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .toc-sidebar li { margin-bottom: 0.35rem; }
+        .toc-sidebar a { font-family: var(--serif); color: var(--faded); text-decoration: none; font-size: 0.9rem; transition: color 0.15s, border-color 0.15s; display: block; padding: 0.25rem 0 0.25rem 0.75rem; border-left: 2px solid transparent; line-height: 1.35; }
+        .toc-sidebar a:hover { color: var(--ink); }
+        .toc-sidebar a.active { color: var(--ink); border-left-color: var(--ox); font-weight: 600; }
+
+        .toc-mobile-wrapper { display: none; position: sticky; top: 60px; z-index: 99; }
+        .toc-mobile-sticky { background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 2px 10px rgba(26, 24, 21, 0.05); }
+        .toc-mobile-toggle { width: 100%; padding: 0.7rem 1.2rem; display: flex; justify-content: space-between; align-items: center; background: none; border: none; cursor: pointer; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+        .toc-mobile-toggle .toc-active-label { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 0.5rem; }
+        .toc-mobile-toggle .toc-chevron { transition: transform 0.25s ease; font-size: 0.7rem; color: var(--faded); }
+        .toc-mobile-sticky.open .toc-chevron { transform: rotate(180deg); }
+        .toc-mobile-dropdown { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; border-top: 1px solid var(--rule); }
+        .toc-mobile-sticky.open .toc-mobile-dropdown { max-height: 60vh; overflow-y: auto; }
+        .toc-mobile-dropdown ul { list-style: none; padding: 0.45rem 0; margin: 0; }
+        .toc-mobile-dropdown a { display: block; padding: 0.55rem 1.2rem; font-family: var(--serif); color: var(--faded); text-decoration: none; font-size: 0.92rem; transition: background 0.15s, color 0.15s; }
+        .toc-mobile-dropdown a:hover { background: var(--paper-2); color: var(--ink); }
+        .toc-mobile-dropdown a.active { color: var(--ox); font-weight: 600; background: var(--paper-2); }
+
+        .content-wrapper { max-width: 1040px; margin: 0 auto; padding: 0 2rem; display: flex; gap: 3rem; align-items: flex-start; }
+        .content-wrapper .article-content { flex: 1; min-width: 0; max-width: 720px; }
+        .content-wrapper .article-content .article-container { max-width: none; padding-left: 0; padding-right: 0; }
+        @media (max-width: 900px) {
+            .content-wrapper { flex-direction: column; gap: 0; padding: 0; max-width: 100%; }
+            .toc-sidebar { display: none; }
+            .toc-mobile-wrapper { display: block; }
+            .article-content { max-width: 100%; width: 100%; }
+            .content-wrapper .article-content .article-container { padding: 1.75rem 1.25rem 2rem; max-width: 100%; }
+            .article-container h1 { font-size: 1.65rem; line-height: 1.2; word-wrap: break-word; overflow-wrap: break-word; }
+            .article-dek { font-size: 1.05rem; }
+            .article-body h2 { font-size: 1.28rem; margin: 2rem 0 0.75rem; }
+            .article-body p, .article-body li { font-size: 0.98rem; line-height: 1.72; }
+        }
+        @media (max-width: 480px) {
+            .content-wrapper .article-content .article-container { padding: 1.5rem 1.15rem 1.5rem; }
+            .article-container h1 { font-size: 1.48rem; }
+            .article-body p, .article-body li { font-size: 0.95rem; }
+        }
+
+        .skip-link { position: absolute; top: 0; left: 0; background: var(--ink); color: var(--paper); padding: 8px 16px; z-index: 200; font-family: var(--mono); font-size: 0.8rem; text-decoration: none; border-radius: 0 0 4px 0; transform: translateY(-100%); }
+        .skip-link:focus { transform: translateY(0); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--ox); outline-offset: 2px; }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z9EWG16PS"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3Z9EWG16PS');</script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="zn-nav">
+        <div class="zn-nav-inner">
+            <a href="/" class="zn-logo"><span class="zn-avatar-sm">Z</span>zonted.</a>
+            <input type="checkbox" id="zn-menu-toggle" class="zn-menu-toggle" aria-label="Toggle menu">
+            <label for="zn-menu-toggle" class="zn-menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+            <div class="zn-nav-links">
+                <a href="/posts/">Posts</a>
+                <a href="/portfolio/">Projects</a>
+                <a href="https://psyduckler.com/pnl/">Metrics</a>
+                <a href="/about/">About</a>
+                <a href="/#subscribe" class="zn-nav-cta">Subscribe</a>
+            </div>
+        </div>
+    </nav>
+
+<div class="toc-mobile-wrapper">
+<div class="toc-mobile-sticky" id="toc-mobile">
+    <button type="button" class="toc-mobile-toggle" aria-expanded="false" onclick="this.closest('.toc-mobile-sticky').classList.toggle('open');this.setAttribute('aria-expanded',this.closest('.toc-mobile-sticky').classList.contains('open'))">
+        <span class="toc-active-label">Contents</span>
+        <span class="toc-chevron" aria-hidden="true">&#9660;</span>
+    </button>
+    <div class="toc-mobile-dropdown" id="toc-mobile-dropdown">
+        <ul>
+            <li><a href="#in-production">What AI trauma looked like in production</a></li>
+            <li><a href="#four-step-detox">A friendly 4-step detox for your agents</a></li>
+        </ul>
+    </div>
+</div>
+</div>
+
+    <main id="main">
+    <div class="content-wrapper">
+<aside class="toc-sidebar">
+    <p class="toc-sidebar-label">Contents</p>
+    <ul>
+        <li><a href="#in-production">What AI trauma looked like in production</a></li>
+        <li><a href="#four-step-detox">A friendly 4-step detox for your agents</a></li>
+    </ul>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--rule);">
+        <div style="font-family:var(--mono);font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--faded);margin-bottom:8px;">Newsletter</div>
+        <form class="zn-subscribe-compact" data-resend-subscribe novalidate><input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button><p class="zn-subscribe-status" data-subscribe-status hidden></p></form>
+    </div>
+<!-- COPY_LINK -->
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>{const t=this.querySelector('span');t.textContent='Copied!';setTimeout(()=>t.textContent='Copy Link',1500)})" style="display:inline-flex;align-items:center;gap:0.4rem;font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:0.85rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:6px;padding:0.4rem 0.75rem;cursor:pointer;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--text)';this.style.borderColor='var(--text)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Post Link</span></button>
+    </div>
+    <!-- /COPY_LINK -->
+</aside>
+<div class="article-content">
+    <article class="article-container">
+        <p class="article-eyebrow">Guides</p>
+        <h1>How to Deal With AI Trauma</h1>
+        <p class="article-dek">Why snapping at an AI agent leaves invisible scar tissue behind &mdash; and a friendly four-step way to clear it out.</p>
+        <div class="article-byline">
+            <img src="https://img.zonted.com/about/bernard-huang-headshot.jpg" width="400" height="400" alt="Bernard Huang" style="width:40px;height:40px;border-radius:50%;flex-shrink:0;">
+            <div>
+                <div class="article-byline-name"><a href="/about/" style="color:inherit;text-decoration:none;">Bernard Huang</a></div>
+                <div class="article-byline-meta"><time datetime="2026-12-08">December 8, 2026</time> &middot; 3 min read</div>
+            </div>
+        </div>
+
+        <div class="article-body">
+
+            <p class="dropcap">Have you ever snapped at an AI agent after a dumb mistake, fixed it, and moved on &mdash; only to notice your workflow feels strangely timid two weeks later?</p>
+
+            <p>Give a human coworker sharp feedback and they read the room next time and move on. Snap at an AI agent, and it remembers forever &mdash; quietly turning your frustration into scar tissue: a defensive check, a feature shipped <code>off</code>, or a solemn <code>&quot;NEVER do X&quot;</code> memory note.</p>
+
+            <p>That&rsquo;s <strong>AI trauma</strong>. Unlike <a href="/posts/what-is-ai-drift-how-to-fix/">AI drift</a>, where agents get sloppy over time, trauma is the opposite: agents getting quietly paralyzed by caution. Because those guardrails live where you rarely look, they silently strangle everything &mdash; from coding agents to content pipelines.</p>
+
+            <h2 id="in-production">What AI trauma looked like in production</h2>
+
+            <p>We bumped into this hard inside <a href="/posts/ai-trading-rig/">Rig++</a>. On November 29, we ran a dedicated <strong>&ldquo;bulldoze&rdquo;</strong> pass to clear out old approvals and friction our <a href="/posts/persistent-ai-agents/">persistent agents</a> had built up. Nine days later, we checked the repo again. <strong>644 of the next 1,590 commits (~40%)</strong> had added or tweaked guards, caps, gates, freezes, or skips. Somehow, the fence was already back.</p>
+
+            <p>Four patterns kept showing up:</p>
+
+            <ul>
+                <li><strong>Away-mode locks firing while I was home:</strong> Three automation scripts enforced &ldquo;unattended mode&rdquo; limits 24/7 while I was sitting right at my desk &mdash; and froze the pipeline whenever a routine status read hiccupped.</li>
+                <li><strong>Invisible cap stacks:</strong> Fourteen overlapping caps and skip rules were quietly throttling our output until I asked for one simple view just to see what was getting in the way.</li>
+                <li><strong>Old feedback living forever:</strong> <strong>329 &ldquo;Bernard said so on [date]&rdquo; notes across 114 Python files</strong> (more than before we cleaned house!), hundreds of active config cards echoing dead <code>&quot;wait for Bernard&quot;</code> warnings, and an entire subsystem frozen over one weird outlier day.</li>
+                <li><strong>Even our cleanup tool got traumatized:</strong> The linter we wrote to stop name-and-date rules got overzealous and blocked <strong>24 ships in four days</strong> before we dialed it back to a gentle warning.</li>
+            </ul>
+
+            <h2 id="four-step-detox">A friendly 4-step detox for your agents</h2>
+
+            <p>You can&rsquo;t fix AI trauma by telling a model to &ldquo;be braver.&rdquo; Frontier models already lean cautious by default. You fix it by changing how you keep house:</p>
+
+            <p><strong>1. Protect the few things that truly matter &mdash; lighten the rest.</strong><br>
+            Keep hard locks on what can genuinely hurt you: loss stops, secrets, destructive deletes, and public deploys. Treat every other rule as temporary scaffolding, not sacred law.</p>
+
+            <p><strong>2. Make every guardrail earn its keep.</strong><br>
+            Skip <code>&quot;Bernard said so on 11/14.&quot;</code> Write down <em>what failure it prevents</em> and <em>when it comes off</em>. If nobody can explain why a rule exists today, let it go.</p>
+
+            <p><strong>3. Bring quiet blocks into the daylight.</strong><br>
+            Don&rsquo;t let agents silently skip work, fall back to test mode, or stall inside logs you never open. Put every active cap, hold, and skip on one simple screen you can glance at in ten seconds.</p>
+
+            <p><strong>4. Schedule a regular spring cleaning &mdash; including memory and prompts.</strong><br>
+            Code is only half the story. Check your <code>CLAUDE.md</code>, memory files, and scheduled prompts every few weeks for stale <code>&quot;NEVER do X&quot;</code> notes that make new sessions nervous.</p>
+
+            <p>Working well with persistent agents isn&rsquo;t just teaching them to be careful. Half the job is checking in, letting them know the fire is out, and helping them take down the walls they built the last time you had a rough Tuesday.</p>
+
+        </div>
+        <!-- SUBSCRIBE_BLOCK_START -->
+            <section class="zn-post-subscribe">
+                <p class="zn-post-subscribe-label">Newsletter</p>
+                <h2 class="zn-post-subscribe-headline">Get the next post by email.</h2>
+                <p class="zn-post-subscribe-sub">One email when I publish something new. No spam, no fixed schedule, unsubscribe anytime.</p>
+                <form class="zn-subscribe-form zn-post-subscribe-form" data-resend-subscribe novalidate>
+                    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email">
+                    <button type="submit">Subscribe &rarr;</button>
+                    <p class="zn-subscribe-status" data-subscribe-status hidden></p>
+                </form>
+            </section>
+            <!-- SUBSCRIBE_BLOCK_END -->
+        <!-- RECOMMENDED_START -->
+            <section class="zn-recommended" id="related">
+                <p class="zn-recommended-label">Recommended Reading</p>
+                <ul class="zn-recommended-list">
+                <li><a class="zn-recommended-title" href="/posts/persistent-ai-agents/">Persistent AI vs. Task-Based AI: Leading Always-On Agents Without Friction</a><p class="zn-recommended-dek">How we moved from Mac mini crons and task-based prompts to persistent agents (Instinct, OpenAI Dots, Meta Muse, Grokbot, Claude Duet) — and the 7-rule Rig++…</p></li>
+                <li><a class="zn-recommended-title" href="/posts/what-is-ai-drift-how-to-fix/">What Is AI Drift?</a><p class="zn-recommended-dek">AI drift is what happens when AI-generated content gradually deviates from your template, tone, and quality standard at scale.</p></li>
+                <li><a class="zn-recommended-title" href="/posts/november-2026-recap/">The November Recap: +$12.5k Net, Melting a MacBook, and the Divergent Research Wall</a><p class="zn-recommended-dek">November 2026 recap: Rig++ hits +$12.5k net (4.91 Sharpe), why AI research eats every byte of RAM and disk, the divergent-thinking wall in vibe trading, my…</p></li>
+                </ul>
+            </section>
+            <!-- RECOMMENDED_END -->
+    </article>
+</div>
+</div>
+</main>
+
+<footer class="zn-footer">
+    <div class="zn-container zn-footer-inner">
+        <span>&copy; 2026 Bernard Huang &middot; zonted.com</span>
+        <span class="zn-footer-links">
+            <a href="/posts/">Posts</a>
+            <a href="/portfolio/">Projects</a>
+            <a href="https://psyduckler.com/pnl/">Metrics</a>
+            <a href="/ai-stack/">AI Stack</a>
+            <a href="/games/">Games</a>
+            <a href="/about/">About</a>
+            <a href="/feed.xml">RSS</a>
+            <a href="https://x.com/bernardjhuang">X</a>
+            <a href="https://www.linkedin.com/in/bernardjhuang/">LinkedIn</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('h2[id]');
+    const tocLinks = document.querySelectorAll('.toc-sidebar a, .toc-mobile-dropdown a');
+    const mobileToc = document.getElementById('toc-mobile');
+    const mobileToggle = mobileToc ? mobileToc.querySelector('.toc-mobile-toggle') : null;
+    document.querySelectorAll('.toc-mobile-dropdown a').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileToc) mobileToc.classList.remove('open');
+            if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+    });
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                tocLinks.forEach(a => a.classList.remove('active'));
+                document.querySelectorAll(`a[href="#${entry.target.id}"]`).forEach(a => a.classList.add('active'));
+                const label = document.querySelector('.toc-active-label');
+                if (label) {
+                    const activeLink = document.querySelector(`.toc-mobile-dropdown a[href="#${entry.target.id}"]`);
+                    if (activeLink) label.textContent = activeLink.textContent;
+                }
+            }
+        });
+    }, { rootMargin: '-80px 0px -80% 0px' });
+    sections.forEach(s => observer.observe(s));
+});
+</script>
+<script defer src="/js/subscribe.js"></script>
+</body>
+</html>
