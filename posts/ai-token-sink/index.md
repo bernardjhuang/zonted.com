@@ -58,6 +58,10 @@ I have no idea. $1.44 is a rough way for me to keep score. I’d love to know wh
 
 One of the weirder things about spending the last few months trading weather is how much work there is to do once you’ve figured out whether it’s going to rain.
 
+![Kalshi ranks psyduckler first with $35,755 in profit, just ahead of Negative.EV.1 at $35,445.](https://zonted.com/posts/ai-token-sink/img/kalshi-weather-leaderboard.png)
+
+*That’s us at #1 on Kalshi’s seven-day Climate & Weather profit leaderboard. [Full screenshot](https://zonted.com/posts/ai-token-sink/img/kalshi-weather-leaderboard.png).*
+
 Say my model thinks there’s a 70% chance of rain and I see a contract trading at 60¢. Great. Could I actually buy it at 60¢? How many? Was the weather forecast I used in my backtest even available at the time I could’ve gotten that price?
 
 I’ve [had an agent use economic data a day before it came out](https://zonted.com/posts/vibe-trading/). You can make a killing trading yesterday with today’s news.
