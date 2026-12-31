@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fcfcfa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/zonted.854b6be280a3.css">
+    <title>You Need an AI Token Sink</title>
+    <meta name="description" content="If your AI subscription gave you 10x the tokens tomorrow, what would you do with them? I put my trading ledger next to my AI usage and got $1.44 per estimated token dollar.">
+    <link rel="canonical" href="https://zonted.com/posts/ai-token-sink/">
+    <meta property="og:site_name" content="Zonted">
+    <meta property="og:title" content="You Need an AI Token Sink">
+    <meta property="og:description" content="If your AI subscription gave you 10x the tokens tomorrow, what would you do with them? I put my trading ledger next to my AI usage and got $1.44 per estimated token dollar.">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://zonted.com/posts/ai-token-sink/img/pnl-and-token-cost.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://zonted.com/posts/ai-token-sink/img/pnl-and-token-cost.png">
+    <meta property="og:url" content="https://zonted.com/posts/ai-token-sink/">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta property="article:modified_time" content="2026-12-31">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <link rel="alternate" type="application/rss+xml" title="Zonted RSS Feed" href="https://zonted.com/feed.xml">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://zonted.com/llms.txt">
+    <link rel="alternate" type="text/markdown" title="Markdown version" href="https://zonted.com/posts/ai-token-sink/index.md">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231a1815'/><text x='50' y='75' text-anchor='middle' font-size='72' font-family='Georgia,serif' font-weight='700' fill='%23fcfcfa'>Z</text></svg>">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "You Need an AI Token Sink", "author": {"@type": "Person", "@id": "https://zonted.com/#bernard-huang", "name": "Bernard Huang", "url": "https://zonted.com/about/", "sameAs": ["https://x.com/bernardjhuang", "https://www.linkedin.com/in/bernardjhuang/", "https://github.com/bernardjhuang"]}, "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://zonted.com/posts/ai-token-sink/"}, "publisher": {"@type": "Organization", "@id": "https://zonted.com/#organization", "name": "Zonted", "url": "https://zonted.com/"}, "url": "https://zonted.com/posts/ai-token-sink/", "description": "If your AI subscription gave you 10x the tokens tomorrow, what would you do with them? I put my trading ledger next to my AI usage and got $1.44 per estimated token dollar.", "image": "https://zonted.com/posts/ai-token-sink/img/pnl-and-token-cost.png", "inLanguage": "en-US", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".article-container h1", ".tldr"]}, "wordCount": 1247, "articleSection": "AI Agents & Systems"}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zonted.com/"},{"@type":"ListItem","position":2,"name":"Posts","item":"https://zonted.com/posts/"},{"@type":"ListItem","position":3,"name":"You Need an AI Token Sink"}]}
+    </script>
+    <style>
+        :root {
+            --bg: #fcfcfa; --bg-surface: #f5f4f0; --bg-raised: #edecea;
+            --border: #ddd; --border-light: #e8e8e4;
+            --text: #1a1a1a; --text-muted: #595959; --text-dim: #6e6e6e;
+            --accent: #1a1a1a; --accent-hover: #000;
+            --green: #2a7a2a; --red: #a33; --blue: #369;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+        body { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.1rem; line-height: 1.85; font-feature-settings: 'kern' 1, 'liga' 1; background: var(--bg); color: var(--text); }
+        img, video { max-width: 100%; height: auto; }
+        .article-body figure img { width: 100%; height: auto; }
+        .article-body figure { margin: 1.5rem 0 2rem; }
+        .article-body figure > img { border-radius: 6px; border: 1px solid var(--border); display: block; }
+        .article-body figcaption { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.82rem; color: var(--text-dim); margin-top: 0.5rem; font-style: italic; text-align: center; }
+        .article-container { max-width: 660px; margin: 0 auto; padding: 0.5rem 2rem 3rem; }
+        .article-container h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); color: var(--text); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+        .article-body h2 { font-size: 1.4rem; color: var(--text); font-weight: 700; margin: 2.5rem 0 1rem; letter-spacing: -0.01em; }
+        .article-body h3 { font-size: 1.15rem; color: var(--text); font-weight: 600; margin: 2rem 0 0.75rem; }
+        .article-body p { margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.75; color: var(--text); }
+        .article-body ul, .article-body ol { margin: 1rem 0 1.5rem 1.5rem; }
+        .article-body li { margin-bottom: 0.5rem; font-size: 1.05rem; line-height: 1.7; color: var(--text); }
+        .article-body a { color: var(--text); text-decoration: underline; }
+        .article-body pre { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .article-body pre code { font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; color: var(--text); }
+        .article-body blockquote { background: var(--bg-surface); border-left: 3px solid var(--text); padding: 1rem 1.5rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0; font-style: italic; color: var(--text-muted); }
+        .article-body strong { color: var(--text); font-weight: 700; }
+        .article-body code { background: var(--bg-surface); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; color: var(--text-muted); }
+        .article-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.92rem; }
+        .article-body table th { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--text); font-weight: 600; }
+        .article-body table th.num { text-align: right; }
+        .article-body table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+        .article-body table td.num { text-align: right; font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); background: var(--bg); }
+        footer p { color: var(--text-muted); font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.85rem; }
+        footer a { color: var(--text-muted); text-decoration: underline; }
+
+        .dropcap::first-letter { float: left; font-family: 'Source Serif 4', Georgia, serif; font-size: 3.5rem; line-height: 0.8; padding-right: 0.1em; padding-top: 0.1em; font-weight: 700; color: var(--text); }
+
+        .article-body .tldr { background: var(--bg-surface); border-left: 4px solid var(--text); border-radius: 0 8px 8px 0; padding: 1.25rem 1.75rem; margin: 2rem 0; }
+        .article-body .tldr-label { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-bottom: 0.5rem; }
+        .article-body .tldr-thesis { font-weight: 600; margin-bottom: 0.75rem; font-size: 1.05rem; line-height: 1.5; color: var(--text); }
+        .article-body .tldr ul { margin: 0.5rem 0 0.75rem 1.25rem; }
+        .article-body .tldr li { margin-bottom: 0.35rem; font-size: 0.95rem; line-height: 1.55; color: var(--text); }
+        .article-body .tldr-tail { margin-top: 0.5rem; margin-bottom: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+        .article-body .tldr a { color: var(--text); text-decoration: underline; }
+
+        .article-meta {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toc-sidebar {
+            padding-top: 3rem;
+            width: 220px; flex-shrink: 0;
+            position: sticky; top: 80px;
+            max-height: calc(100vh - 100px); overflow-y: auto;
+        }
+        .toc-sidebar h2, .toc-sidebar .toc-sidebar-label { font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+        .toc-sidebar ul { list-style: none; padding: 0; margin: 0; }
+        .toc-sidebar li { margin-bottom: 0.4rem; }
+        .toc-sidebar a { font-family: 'Inter', -apple-system, system-ui, sans-serif; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; display: block; padding: 0.25rem 0 0.25rem 0.75rem; border-left: 2px solid transparent; line-height: 1.3; }
+        .toc-sidebar a:hover { color: var(--text); }
+        .toc-sidebar a.active { color: var(--text); border-left-color: var(--text); font-weight: 600; }
+
+        .toc-mobile-wrapper { display: none; position: sticky; top: 56px; z-index: 99; }
+        .toc-mobile-sticky { background: #fcfcfa; border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .toc-mobile-toggle { width: 100%; padding: 0.7rem 1.2rem; display: flex; justify-content: space-between; align-items: center; background: none; border: none; cursor: pointer; font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+        .toc-mobile-toggle .toc-active-label { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 0.5rem; }
+        .toc-mobile-toggle .toc-chevron { transition: transform 0.25s ease; font-size: 0.7rem; color: var(--text-muted); }
+        .toc-mobile-sticky.open .toc-chevron { transform: rotate(180deg); }
+        .toc-mobile-dropdown { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; border-top: 1px solid var(--border); }
+        .toc-mobile-sticky.open .toc-mobile-dropdown { max-height: 60vh; overflow-y: auto; }
+        .toc-mobile-dropdown ul { list-style: none; padding: 0.5rem 0; margin: 0; }
+        .toc-mobile-dropdown a { display: block; padding: 0.55rem 1.2rem; font-family: 'Inter', -apple-system, system-ui, sans-serif; color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: background 0.15s, color 0.15s; }
+        .toc-mobile-dropdown a:hover { background: var(--bg-surface); color: var(--text); }
+        .toc-mobile-dropdown a.active { color: var(--text); font-weight: 600; background: var(--bg-surface); }
+
+        .content-wrapper { max-width: 1040px; margin: 0 auto; padding: 0 2rem; display: flex; gap: 3rem; align-items: flex-start; }
+        .content-wrapper .article-content { flex: 1; min-width: 0; max-width: 720px; }
+        .content-wrapper .article-content .article-container { max-width: none; padding-left: 0; padding-right: 0; }
+        @media (max-width: 900px) {
+            .content-wrapper { flex-direction: column; gap: 0; padding: 0; max-width: 100%; }
+            .toc-sidebar { display: none; }
+            .toc-mobile-wrapper { display: block; }
+            .article-content { max-width: 100%; width: 100%; }
+            .content-wrapper .article-content .article-container { padding: 2rem 1.25rem 2rem; max-width: 100%; }
+            .article-container h1 { font-size: 1.4rem; line-height: 1.3; word-wrap: break-word; overflow-wrap: break-word; }
+            .article-body h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+            .article-body h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+            .article-body p, .article-body li { font-size: 0.95rem; line-height: 1.7; }
+            .article-body blockquote { padding: 0.75rem 1rem; font-size: 0.95rem; margin: 1rem 0; }
+            .article-body table { font-size: 0.8rem; }
+            .article-body table th, .article-body table td { padding: 0.4rem 0.5rem; }
+        }
+        @media (max-width: 480px) {
+            .content-wrapper .article-content .article-container { padding: 2rem 1.25rem 1.5rem; }
+            .article-container h1 { font-size: 1.25rem; }
+            .article-body p, .article-body li { font-size: 0.9rem; }
+        }
+
+        .skip-link { position: absolute; top: 0; left: 0; background: var(--text); color: var(--bg); padding: 8px 16px; z-index: 200; font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; text-decoration: none; border-radius: 0 0 4px 0; transform: translateY(-100%); }
+        .skip-link:focus { transform: translateY(0); }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .footer-social { display: flex; gap: 20px; justify-content: center; font-family: 'Inter', -apple-system, system-ui, sans-serif; font-size: 0.85rem; margin-top: 8px; }
+        .footer-social a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .footer-social a:hover { color: var(--text); }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z9EWG16PS"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3Z9EWG16PS');</script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="zn-nav">
+        <div class="zn-nav-inner">
+            <a href="/" class="zn-logo"><span class="zn-avatar-sm">Z</span>zonted.</a>
+            <input type="checkbox" id="zn-menu-toggle" class="zn-menu-toggle" aria-label="Toggle menu">
+            <label for="zn-menu-toggle" class="zn-menu-btn" aria-hidden="true"><span></span><span></span><span></span></label>
+            <div class="zn-nav-links">
+                <a href="/posts/">Posts</a>
+                <a href="/portfolio/">Projects</a>
+                <a href="https://psyduckler.com/pnl/">Metrics</a>
+                <a href="/about/">About</a>
+                <a href="/#subscribe" class="zn-nav-cta">Subscribe</a>
+            </div>
+        </div>
+    </nav>
+
+
+<div class="toc-mobile-wrapper">
+<div class="toc-mobile-sticky" id="toc-mobile">
+    <button class="toc-mobile-toggle" aria-expanded="false" onclick="this.closest('.toc-mobile-sticky').classList.toggle('open');this.setAttribute('aria-expanded',this.closest('.toc-mobile-sticky').classList.contains('open'))">
+        <span class="toc-active-label">Contents</span>
+        <span class="toc-chevron">&#9660;</span>
+    </button>
+    <div class="toc-mobile-dropdown" id="toc-mobile-dropdown">
+        <ul>
+            <li><a href="#token-sink">What’s a token sink?</a></li>
+            <li><a href="#vibe-trading">My $1.44 answer</a></li>
+            <li><a href="#rain">Will it rain tomorrow?</a></li>
+            <li><a href="#k-curve">The K-curve</a></li>
+            <li><a href="#next-reset">Before your next reset</a></li>
+        </ul>
+    </div>
+</div>
+</div>
+
+    <main id="main">
+    <div class="content-wrapper">
+<aside class="toc-sidebar">
+    <p class="toc-sidebar-label">Contents</p>
+    <ul>
+        <li><a href="#token-sink">What’s a token sink?</a></li>
+        <li><a href="#vibe-trading">My $1.44 answer</a></li>
+        <li><a href="#rain">Will it rain tomorrow?</a></li>
+        <li><a href="#k-curve">The K-curve</a></li>
+        <li><a href="#next-reset">Before your next reset</a></li>
+    </ul>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin-bottom:8px;">Newsletter</div>
+        <form class="zn-subscribe-compact" data-resend-subscribe novalidate><input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email"><button type="submit">Subscribe</button><p class="zn-subscribe-status" data-subscribe-status hidden></p></form>
+    </div>
+<!-- COPY_LINK -->
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);">
+        <button onclick="navigator.clipboard.writeText(window.location.href).then(()=>{const t=this.querySelector('span');t.textContent='Copied!';setTimeout(()=>t.textContent='Copy Link',1500)})" style="display:inline-flex;align-items:center;gap:0.4rem;font-family:'Inter',-apple-system,system-ui,sans-serif;font-size:0.85rem;color:var(--text-muted);background:none;border:1px solid var(--border);border-radius:6px;padding:0.4rem 0.75rem;cursor:pointer;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--text)';this.style.borderColor='var(--text)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy Post Link</span></button>
+    </div>
+    <!-- /COPY_LINK -->
+</aside>
+<div class="article-content">
+    <article class="article-container">
+        <h1>You Need an AI Token Sink</h1>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);">
+            <img  src="https://img.zonted.com/about/bernard-huang-headshot.jpg" width="400" height="400" alt="Bernard Huang" style="width:40px;height:40px;border-radius:50%;flex-shrink:0;">
+            <div>
+                <div style="font-weight:600;color:var(--text);"><a href="/about/" style="color:inherit;text-decoration:none;">Bernard Huang</a></div>
+                <div style="font-size:0.85rem;color:var(--text-muted);"><time datetime="2026-12-31">December 31, 2026</time> &middot; 5 min read</div>
+            </div>
+        </div>
+
+        <div class="article-body">
+
+            <p class="dropcap">If Anthropic 10x’d your weekly usage limit tomorrow, what would you do with the extra tokens?</p>
+
+            <p>Six months ago, I probably would’ve built a Ruby SDK for an API nobody was using.</p>
+
+            <p>I’d already built two SDKs, an MCP server, a Chrome extension and a bunch of free SEO tools for <a href="/posts/veracity-postmortem/">VeracityAPI</a>. The API itself took me an afternoon. I spent the next few weeks making it really, really easy to integrate.</p>
+
+            <p>Four months later I had seven accounts. One was me. Two were smoke tests. Zero paying customers.</p>
+
+            <p>After a decade in SaaS and a year of deep <a href="/posts/ai-psychosis/">AI psychosis</a>, I’ve finally figured out what I want going into 2027.</p>
+
+            <p>I want a token sink.</p>
+
+            <h2 id="token-sink">What’s a token sink?</h2>
+
+            <div class="tldr">
+                <p class="tldr-thesis">An AI token sink is a way to put agents to work on the same problem over and over. You can measure what the work earned you in dollars, and the results tell the agents what to try next.</p>
+                <p class="tldr-tail">The number I’d track at any AI-native company is dollars earned per dollar spent on tokens.</p>
+            </div>
+
+            <p>My first clue that I’ve found one is how I feel when my weekly AI subscription resets. If I have most of my tokens left, I probably haven’t found it yet. If I know exactly what I’d have the agents work on with another 10x the tokens, I’m getting warmer.</p>
+
+            <p>Of course, I could’ve maxed out every AI subscription I had building VeracityAPI. I was having a blast. The thing I kept putting off was talking to potential customers.</p>
+
+            <p>So this morning I pulled up my usage dashboard, put it next to my trading P&amp;L and did the math.</p>
+
+            <h2 id="vibe-trading">My $1.44 answer</h2>
+
+            <p>About four months ago I went down the rabbit hole of <a href="/posts/ai-trading-rig/">vibe trading</a> prediction markets, crypto and NFTs. I have AI agents come up with trading strategies, test them, put small amounts of real money behind the promising ones and manage them once they’re live. It’s only recently that I feel like I’ve broken through.</p>
+
+            <figure>
+                <img src="/posts/ai-token-sink/img/pnl-and-token-cost.png" width="2000" height="1262" alt="Two 30-day dashboards showing $48,689.93 in settled trading profit after fees and an estimated $33,711.34 in API usage across 3,478 sessions.">
+                <figcaption>December 2–31, 2026, with the 31st still in progress. <a href="/posts/ai-token-sink/img/pnl-and-token-cost.png">Zoom in</a> or see the <a href="https://psyduckler.com/pnl/">live P&amp;L</a>.</figcaption>
+            </figure>
+
+            <p><strong>$48,689.93 in settled P&amp;L after trading fees ÷ $33,711.34 in estimated token costs = $1.44 per token dollar.</strong></p>
+
+            <p>That $33.7k is the dashboard’s estimate at API prices across all my environments and providers. I’m using that whole estimate here, including any work the agents did outside of trading. And I had real capital at risk. On December 19 alone I lost $6,582.</p>
+
+            <p>My favorite part of this screenshot is the far right. My biggest spike in estimated AI costs came right at the end of the month. Yesterday I lost $305. This morning I was down another $141.</p>
+
+            <p>Did the agents waste a bunch of money? Did they figure something out that’ll make me money in January? How much of December’s P&amp;L came from work they did in November?</p>
+
+            <p>I have no idea. $1.44 is a rough way for me to keep score. I’d love to know what I got out of the <em>last</em> $1,000 in tokens.</p>
+
+            <h2 id="rain">Will it rain tomorrow?</h2>
+
+            <p>One of the weirder things about spending the last few months trading weather is how much work there is to do once you’ve figured out whether it’s going to rain.</p>
+
+            <p>Say my model thinks there’s a 70% chance of rain and I see a contract trading at 60¢. Great. Could I actually buy it at 60¢? How many? Was the weather forecast I used in my backtest even available at the time I could’ve gotten that price?</p>
+
+            <p>I’ve <a href="/posts/vibe-trading/">had an agent use economic data a day before it came out</a>. You can make a killing trading yesterday with today’s news.</p>
+
+            <p>Now give me a smarter agent. Maybe it catches the timestamp issue on its own. Maybe it figures out why the forecast consistently misses at one particular airport. We can try it with a few bucks, see what actually fills, see what the airport actually records and give the results right back to the agent.</p>
+
+            <p>And tomorrow there’s a whole new set of prices on a whole new day of weather.</p>
+
+            <p>That’s what I was missing with a lot of the software I built this year. Once the Chrome extension worked, I was done. I didn’t wake up the next morning needing another Chrome extension.</p>
+
+            <h2 id="k-curve">The K-curve</h2>
+
+            <p>I keep thinking about this drawing from Wait But Why.</p>
+
+            <figure>
+                <img src="/posts/ai-token-sink/img/human-progress.webp" width="640" height="455" loading="lazy" alt="A stick figure stands at the bend in a human progress curve that stays nearly flat for a million years and then shoots straight up.">
+                <figcaption>Human progress, via <a href="https://waitbutwhy.com/">Wait But Why</a>.</figcaption>
+            </figure>
+
+            <p>My question is, <em>what does that little guy do for a living?</em></p>
+
+            <p>Coming from SaaS, I thought software engineers had the most ridiculous leverage. A handful of people could write a piece of software once and sell it to thousands of companies. If I wanted to take a crack at ten different businesses at the same time, though, I still had to go out and hire a bunch of people.</p>
+
+            <p>Now I can spin up ten agents while I’m sitting here writing this post. And suppose I figure out how to reliably get $1.44 back for <em>each additional dollar</em> I spend on those agents. How much intelligence do I want to buy?</p>
+
+            <p>As much as I can get my hands on.</p>
+
+            <p>Now imagine everybody who’s figured out their own version of that bidding for the same frontier models. I think we’re going to see Uber surge pricing for knowledge work. I’d love to be the guy selling shovels here. Nvidia and Anthropic come to mind.</p>
+
+            <p>The part that scares me is that the very same model that lets me buy ten agents’ worth of work can drive down what somebody else gets paid to do that work. That’s the K I see forming. If you own the business, you can take the money you made and buy even more intelligence. If you sell your labor, you’re competing with it.</p>
+
+            <p>What happens when robotics brings that to physical labor? What happens when AI can design, build and maintain the next generation of robots end to end? I hope we figure out how to redistribute some of that wealth. “Go find a token sink” is a pretty lousy social safety net.</p>
+
+            <h2 id="next-reset">Before your next reset</h2>
+
+            <p>Personally, I want to triple down on problems that get easier to solve every time frontier intelligence takes a leap. I don’t have a cancer research lab or a particle accelerator. I do have a laptop and a weirdly intimate knowledge of airport weather stations.</p>
+
+            <p>If I were back in SaaS, I’d start by pulling up the list of customers whose credit cards failed last month. How much money did we recover with our existing retry emails? Could an agent figure out why individual payments failed, get more of those customers back and cover its own cost? Next month I’d randomly split new failed payments into two equal groups and keep sending the usual emails to one group.</p>
+
+            <p>Say the old emails recover $10,000 and the agent recovers $10,500 with $100 in tokens. I’d give the agent credit for the extra $500. That’s $5 back per token dollar. I’d happily run that again next month.</p>
+
+            <p>So here’s what I’d ask before your subscription resets. If you had 10x the tokens tomorrow, what would you put your agents to work on? And a month from now, where would you look to see if it paid off?</p>
+
+            <p>If you’ve figured yours out, <a href="https://x.com/bernardjhuang/status/2138676794257555808">tell me what your token sink is</a>. I’m especially curious about the ones outside of trading.</p>
+
+        </div>
+        <!-- SUBSCRIBE_BLOCK_START -->
+            <section class="zn-post-subscribe">
+                <p class="zn-post-subscribe-label">Newsletter</p>
+                <h2 class="zn-post-subscribe-headline">Get the next post by email.</h2>
+                <p class="zn-post-subscribe-sub">One email when I publish something new. No spam, no fixed schedule, unsubscribe anytime.</p>
+                <form class="zn-subscribe-form zn-post-subscribe-form" data-resend-subscribe novalidate>
+                    <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address" autocomplete="email">
+                    <button type="submit">Subscribe &rarr;</button>
+                    <p class="zn-subscribe-status" data-subscribe-status hidden></p>
+                </form>
+            </section>
+            <!-- SUBSCRIBE_BLOCK_END -->
+        <!-- RECOMMENDED_START -->
+            <section class="zn-recommended" id="related">
+                <p class="zn-recommended-label">Recommended Reading</p>
+                <ul class="zn-recommended-list">
+                <li><a class="zn-recommended-title" href="/posts/ai-trading-rig/">From Vibe Trading to an Agent-First Rig: 5 Months of Autonomous Trading</a><p class="zn-recommended-dek">How losing my laptop and Mac Mini pushed me from shipping SaaS apps to building Rig++: an autonomous multi-venue trading rig on Opus 5.5 and tokay.io.</p></li>
+                <li><a class="zn-recommended-title" href="/posts/veracity-postmortem/">VeracityAPI Post-Mortem: $0, Four Signups, and the Question I Never Answered</a><p class="zn-recommended-dek">VeracityAPI took an afternoon to build and made $0 in four months. The receipts, the six-cell scorecard, and why I killed it before the market could answer.</p></li>
+                <li><a class="zn-recommended-title" href="/posts/ai-psychosis/">AI Psychosis</a><p class="zn-recommended-dek">AI tools don&#x27;t save you time. They raise the ceiling on what feels possible, and you fill the gap with more work.</p></li>
+                </ul>
+            </section>
+            <!-- RECOMMENDED_END -->
+    </article>
+</div>
+</div>
+</main>
+
+<footer class="zn-footer">
+    <div class="zn-container zn-footer-inner">
+        <span>&copy; 2026 Bernard Huang &middot; zonted.com</span>
+        <span class="zn-footer-links">
+            <a href="/posts/">Posts</a>
+            <a href="/portfolio/">Projects</a>
+                    <a href="https://psyduckler.com/pnl/">Metrics</a>
+            <a href="/ai-stack/">AI Stack</a>
+            <a href="/games/">Games</a>
+            <a href="/about/">About</a>
+            <a href="/feed.xml">RSS</a>
+            <a href="https://x.com/bernardjhuang">X</a>
+            <a href="https://www.linkedin.com/in/bernardjhuang/">LinkedIn</a>
+        </span>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('h2[id]');
+    const tocLinks = document.querySelectorAll('.toc-sidebar a, .toc-mobile-dropdown a');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                tocLinks.forEach(a => a.classList.remove('active'));
+                document.querySelectorAll(`a[href="#${entry.target.id}"]`).forEach(a => a.classList.add('active'));
+                const label = document.querySelector('.toc-active-label');
+                if (label) {
+                    const activeLink = document.querySelector(`.toc-mobile-dropdown a[href="#${entry.target.id}"]`);
+                    if (activeLink) label.textContent = activeLink.textContent;
+                }
+            }
+        });
+    }, { rootMargin: '-80px 0px -80% 0px' });
+    sections.forEach(s => observer.observe(s));
+});
+</script>
+<script defer src="/js/subscribe.js"></script>
+</body>
+</html>
